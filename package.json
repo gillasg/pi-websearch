@@ -1,0 +1,59 @@
+{
+  "name": "pi-websearch",
+  "version": "0.1.0",
+  "description": "Multi-provider websearch tool extension for Pi coding agent (Exa, Tavily, Firecrawl, Parallel, TinyFish, Brave)",
+  "license": "MIT",
+  "author": "Angad Gill <angadsgill05@gmail.com>",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./extension": {
+      "types": "./dist/extension.d.ts",
+      "import": "./dist/extension.js"
+    },
+    "./library": {
+      "types": "./dist/library.d.ts",
+      "import": "./dist/library.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "pi": {
+    "extensions": [
+      "./dist/index.js"
+    ]
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.test.json",
+    "test": "tsc -p tsconfig.test.json && node --test dist-test/tests/*.test.js"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "1.10.0",
+    "@types/node": "^22.19.19",
+    "typebox": "1.3.27",
+    "typescript": "^5.9.0"
+  },
+  "keywords": [
+    "pi",
+    "pi-package",
+    "extension",
+    "websearch",
+    "exa",
+    "tavily",
+    "firecrawl",
+    "brave"
+  ]
+}
